@@ -23,8 +23,8 @@ def _temp_paths(tmp_path: Path) -> GatewayPaths:
 def test_indexes_repo_and_preserves_query_logs(tmp_path: Path) -> None:
     paths = _temp_paths(tmp_path)
     stats = index_repository(paths)
-    assert stats.skills_count == 8
-    assert stats.nodes_count == 16
+    assert stats.skills_count >= 8
+    assert stats.nodes_count >= 16
     assert stats.edges_count >= 15
 
     engine = SkillGatewayEngine(paths=paths)

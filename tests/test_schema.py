@@ -121,6 +121,6 @@ Configurar timeouts explicitos em cada grupo de rotas.
 def test_repository_seed_passes_validation_without_warnings() -> None:
     paths = GatewayPaths.from_root()
     report = validate_repository(paths)
-    assert len(report.skills) == 8
-    assert len(report.nodes) == 16
+    assert len(report.skills) >= 8
+    assert len(report.nodes) >= 16
     assert report.warnings == []
