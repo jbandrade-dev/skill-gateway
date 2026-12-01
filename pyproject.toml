@@ -1,0 +1,34 @@
+[project]
+name = "skill-gateway"
+version = "0.1.0"
+description = "MVP MCP + SecondBrain graph + SQLite FTS5/BM25 discovery gateway for Nova FROTA"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "mcp>=1.0.0",
+    "pyyaml>=6.0.2",
+    "pydantic>=2.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "typer>=0.12.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+skill-gw = "skill_gateway.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/skill_gateway"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
