@@ -1,26 +1,36 @@
 ---
 id: artcraft-vector
-version: 1.0.0
+version: 2.0.0
 kind: tool-playbook
-projects: [jotabe.ia.br, crm, frota]
+projects: [jotabe.ia.br, crm, frota, gometa]
 domains: [design, vector, svg, graphics]
-stack: [astro, nextjs, tailwind, rust]
-triggers: ["vetor svg", "artcraft", "criar icone", "logo vetorial", "diagrama svg", "ilustracao vetorial"]
+stack: [artcraft, docker, rust, astro, nextjs, tailwind]
+triggers: ["vetor svg", "artcraft vector", "criar icone", "logo vetorial", "diagrama svg", "ilustracao vetorial"]
 requires_context: ["tool:artcraft-mcp"]
-requires_tools: ["artcraft-mcp"]
-excludes_when: ["auditoria de seguranca", "deploy producao", "qualificacao b2b"]
-steps_summary: "Spec geometrica -> ArtCraft MCP -> ViewBox/Paths -> Contraste -> Exportar derivados -> Gate"
+requires_tools: ["artcraft-docker"]
+excludes_when: ["auditoria de seguranca", "deploy producao", "qualificacao b2b", "edicao fotografica"]
+steps_summary: "Precedencia ArtCraft -> Spec geometrica -> VectorCraft Docker MCP/CLI -> Paths/Contraste -> Exportar SVG/PNG -> Gate"
 ---
-# Playbook: Criação Vetorial com ArtCraft MCP
+# Playbook: Criação Vetorial com `vectorcraft-cli` (Docker)
+
+## Regra de Precedência
+- **Sempre usar `vectorcraft-cli` em container (`artcraft-suite:local`)** para logotipos, ícones, diagramas, badges e ilustrações vetoriais, em vez de escrever `<svg>` manualmente à mão ou improvisar raster.
+- **Execução isolada:** usar `python D:\jotabdev\artcraft-docker\scripts\mcp-docker-bridge.py vectorcraft --workspace <pasta>` (MCP) ou `D:\jotabdev\artcraft-docker\scripts\run-artcraft.ps1 vectorcraft -Workspace <pasta> ...` (CLI batch).
+- **Flags MCP verificadas (`0.25.1`):** `vectorcraft-cli mcp --headless --automation-read-root /workspace --automation-write-root /workspace` (`33` ferramentas).
 
 ## Procedimento
-1. **Especificar dimensões e paleta**: Definir `viewBox` exato (ex.: `0 0 24 24` para ícone ou `0 0 1200 630` para diagrama), tokens de cor e fundo (claro/escuro/transparente) antes de chamar ferramentas.
-2. **Construir primitivas via ArtCraft MCP**: Montar camadas nomeadas, formas geométricas alinhadas em grid inteiro e evitar filtros pesados que quebrem renderização em navegadores.
-3. **Normalizar paths e tipografia**: Converter textos críticos para paths quando houver risco de fonte ausente, remover grupos vazios e atributos redundantes.
-4. **Verificar contraste e legibilidade**: Checar contraste WCAG (>= 4.5:1 para texto/ícones funcionais) e testar em tamanho reduzido (16px/24px ou mobile 360px).
-5. **Exportar e integrar no projeto**: Salvar SVG otimizado (e PNG derivado se necessário para OpenGraph) na pasta de assets do projeto e confirmar carregamento via runtime.
+1. **Definir brief, canvas e tokens**: Especificar dimensões (`width`/`height` em `Pixels` ou `Points`), `colorMode` (`rgb` para web ou `cmyk` para impresso) e paleta exata `#rrggbb` antes de abrir o documento.
+2. **Construir geometria em camadas via `vectorcraft-cli`**: Iniciar documento (`file.new`), criar primitivas em grid inteiro (`shape.rectangle`, `shape.ellipse`, `shape.polygon`, `shape.star`, `path.create`), aplicar preenchimentos (`paint.setFill`) e traços (`paint.setStroke`), nomeando grupos/camadas.
+3. **Normalizar tipografia e paths**: Em `text.create`, conferir `bounds` e `overflow`; para exportação web portável sem dependência de fonte do cliente, usar `--outline-text` no `convert` ou converter texto crítico em outlines antes do SVG final.
+4. **Exportar SVG + PNG de conferência dentro de `/workspace`**: Salvar fonte editável (`.vectorcraft`) quando necessário e exportar `.svg` + `.png` via `document.export` ou `--export` (sessões headless descartam alterações não exportadas ao encerrar).
+5. **Inspecionar visualmente e validar contraste**: Abrir o `.png` renderizado para checar alinhamento, margens, legibilidade em tamanho reduzido (16px/24px) e contraste WCAG (>= 4.5:1 para ícones funcionais/texto).
+6. **Refinar e integrar**: Ajustar coordenadas/cores se houver corte ou baixo contraste e copiar os artefatos finais para a pasta de assets do projeto.
+
+## Armadilhas Conhecidas
+- `paint.setFill` e `text.create` **recusam `#rrggbbaa` e `#rgba`**: passar sempre `#rrggbb` + `opacity` (`0..100`).
+- Caminhos fora de `/workspace` são recusados pelo confinamento (`--automation-read-root` / `--automation-write-root`).
 
 ## Checklist de Gate
-- [ ] `viewBox` explícito sem dimensões hardcoded quebrando responsividade.
-- [ ] Zero caminhos abertos acidentais ou fontes locais não embarcadas.
-- [ ] Asset renderizado e conferido visualmente no destino final.
+- [ ] Arte gerada via `vectorcraft-cli` dentro de `artcraft-suite:local` (`--network=none --read-only`), nunca `<svg>` digitado manualmente.
+- [ ] SVG validado (`viewBox` explícito, XML íntegro) e PNG derivado inspecionado visualmente.
+- [ ] Documento salvo/exportado dentro de `/workspace` antes de encerrar a sessão MCP.
