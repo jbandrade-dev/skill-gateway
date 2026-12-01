@@ -49,3 +49,7 @@ mcp = create_mcp_server()
 
 def run_stdio() -> None:
     mcp.run(transport="stdio")
+
+
+if __name__ == "__main__":
+    run_stdio()
