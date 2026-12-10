@@ -1,6 +1,6 @@
 ---
 id: copy-cro
-version: 1.0.0
+version: 1.0.1
 kind: procedural-sop
 projects: [jotabe.ia.br, gometa, labmoveis, crm]
 domains: [marketing, cro, conversion, landing-page, pt-br]
@@ -19,7 +19,7 @@ Diagnostica por que uma página, botão de WhatsApp ou formulário não converte
 
 1. **Mapear contexto e volume de tráfego**: Ler `brand:jotabe-voice` e `.agents/product-marketing.md` (se existir). Identificar tipo de página (home, landing, preço, serviço, blog), conversão principal (clique no WhatsApp, formulário, orçamento), origem do tráfego (Instagram mobile, Google, indicação) e volume mensal.
 2. **Escolher método conforme o tráfego**:
-   - *Pouco tráfego (dezenas de visitas/dia)*: não propor teste A/B na página se a amostra exigir meses (confirmar via `copy-ab-testing`). Seguir nesta ordem: (1) análise heurística, (2) gravação de sessão/mapa de calor (ex.: Microsoft Clarity, ~20 sessões reais), (3) conversa com quem chamou no WhatsApp e quem desistiu (`copy-customer-research`), (4) teste de mensagem em anúncio pago se houver verba.
+   - *Pouco tráfego (dezenas de visitas/dia)*: não propor teste A/B na página se a amostra exigir meses (confirmar via `copy-ab-testing`). Seguir nesta ordem: (1) análise heurística, (2) gravação de sessão/mapa de calor (~20 sessões reais) **somente se a política de privacidade do projeto permitir script de terceiro** — em `jotabe.ia.br` não permite (decisão de 22/11/2026: sem rastreadores de terceiros); nesse caso pular para (3) e usar clique no `wa.me` com mensagem distinta por página, (3) conversa com quem chamou no WhatsApp e quem desistiu (`copy-customer-research`), (4) teste de mensagem em anúncio pago se houver verba.
    - *Mudança heurística é hipótese/decisão*: nunca registrar como "teste comprovado", e nunca usar nota de LLM como evidência de conversão.
 3. **Auditar a página nas 7 dimensões (da maior para a menor influência)**:
    1. *Clareza em 5 segundos*: o que é, para quem é, benefício nas palavras do cliente (sem "IA com RAG").
@@ -39,3 +39,4 @@ Diagnostica por que uma página, botão de WhatsApp ou formulário não converte
 - [ ] Fatos observados na página separados de suposições sobre o visitante.
 - [ ] Fluxo de WhatsApp (`wa.me`, mensagem de rastreio, SLA de resposta) e conformidade LGPD em formulários auditados.
 - [ ] Sugestões de texto verificadas com `copy-escrita-ptbr` e sem prova social inventada.
+- [ ] Nenhuma ferramenta de rastreamento de terceiro recomendada para projeto cuja política de privacidade a proíbe.

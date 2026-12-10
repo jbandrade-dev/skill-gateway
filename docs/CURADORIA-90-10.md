@@ -38,6 +38,8 @@ As 35 skills de `D:\jotabdev\repositorios-git-stars\01-skills-e-agentes\{instagr
 | `social-youtube` | 11 skills `yt-*` (`script`, `package`, `retention`, `seo`, `shorts`, `chapters`, `edit`, `audit`, `comment`, `plan`, `viral`) | `scripts.md`, `packaging.md`, `retention.md`, `seo.md`, `shorts.md` | `hookscore.py`, `title.py`, `retention.py`, `deadair.py`, `chapters.py`, `swipe.py`, `hooks.json` |
 
 > **Nota de transição:** As seeds anteriores `social-instagram-reel` e `social-linkedin-post` foram mantidas intactas durante a escrita paralela para limpeza controlada pelo coordenador.
+>
+> **Atualização 2026-12-10 (`skill-gateway#3`):** as duas seeds não existem mais em `skills/` (commit `84daf7d`). A igualdade com `.gemini/config/skills` não foi reverificada. Os scripts e dados copiados são MIT (Copyright (c) 2026 Jake Schincariol): aviso adicionado em `skills/social-*/LICENSE-UPSTREAM`. Lacunas de cobertura em `docs-development/dossies/redes-sociais.md`.
 
 ---
 
