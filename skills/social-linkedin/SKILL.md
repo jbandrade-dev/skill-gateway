@@ -1,6 +1,6 @@
 ---
 id: social-linkedin
-version: 1.0.0
+version: 1.0.1
 kind: procedural-sop
 projects: [jotabe.ia.br, frota]
 domains: [marketing, social, linkedin, b2b]
@@ -40,3 +40,7 @@ Consolida escrita de posts, carrosséis em PDF, comentários estratégicos, conv
 - [ ] Regras de `brand:jotabe-voice` respeitadas (posicionamento <= pleno, zero exposição de clientes/política/contratante/infra).
 - [ ] Checagem anti-IA executada (`vicios.mjs` em PT-BR ou `detect.py` em EN) e zero métricas inventadas.
 - [ ] Aprovação explícita do usuário solicitada antes de publicar qualquer item.
+
+## Fontes e licença
+- Adaptado de `Jakeschincariol/linkedin-agent-skill` (4.369 estrelas em 2026-12-10, push 2026-09-17), licença MIT, Copyright (c) 2026 Jake Schincariol. `scripts/` e dados (`hooks.json`, `slop.json`, `rubric.json`) são cópias; o aviso de copyright e o texto da licença estão em `LICENSE-UPSTREAM`.
+- Limites como convite <= 200 chars e post 900–1.300 chars vêm do upstream e não foram reconferidos em fonte oficial em 2026-12-10 (ver `docs-development/dossies/redes-sociais.md`).

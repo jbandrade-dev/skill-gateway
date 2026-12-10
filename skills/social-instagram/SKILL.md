@@ -1,6 +1,6 @@
 ---
 id: social-instagram
-version: 1.0.0
+version: 1.0.1
 kind: procedural-sop
 projects: [jotabe.ia.br, labmoveis, gometa]
 domains: [marketing, social, instagram, reels, carousels]
@@ -40,3 +40,7 @@ Consolida criação, otimização de perfil, auditoria por métricas e engajamen
 - [ ] Scripts locais aplicáveis executados (`hookscore.py`, `beats.py`, `caption.py`, `vicios.mjs` ou `detect.py`) sem falhas bloqueantes.
 - [ ] Apenas 1 CTA por peça e zero números/clientes inventados; aderente a `brand:jotabe-voice`.
 - [ ] Entregue exclusivamente como rascunho/roteiro aguardando confirmação explícita para publicar.
+
+## Fontes e licença
+- Adaptado de `Jakeschincariol/instagram-agent-skill` (12.886 estrelas em 2026-12-10, push 2026-09-13), licença MIT, Copyright (c) 2026 Jake Schincariol. `scripts/` e dados (`hooks.json`, `slop.json`, `rubric.json`) são cópias; o aviso de copyright e o texto da licença estão em `LICENSE-UPSTREAM`.
+- Limites de plataforma nas `references/` são em parte heurísticas editoriais do upstream e não foram reconferidos em fonte oficial em 2026-12-10 (ver `docs-development/dossies/redes-sociais.md`).

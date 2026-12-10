@@ -1,6 +1,6 @@
 ---
 id: social-youtube
-version: 1.0.0
+version: 1.0.1
 kind: procedural-sop
 projects: [jotabe.ia.br, frota]
 domains: [marketing, social, youtube, video, seo]
@@ -37,3 +37,7 @@ Consolida roteirização (21 fórmulas), packaging (título + thumbnail), diagn�
 - [ ] Primeiros 15s do roteiro sem vinheta/pedido de inscrição e com `[ON SCREEN: ...]` em cada beat.
 - [ ] Título (<= 40 chars sujeito mobile / <= 60 desktop) e thumbnail (<= 3 palavras) não repetem texto entre si.
 - [ ] Capítulos começam em `00:00` (>= 3 blocos >= 10s) e zero números/provas inventadas.
+
+## Fontes e licença
+- Adaptado de `Jakeschincariol/youtube-agent-skill` (9.470 estrelas em 2026-12-10, push 2026-09-16), licença MIT, Copyright (c) 2026 Jake Schincariol. `scripts/` e `hooks.json` são cópias; o aviso de copyright e o texto da licença estão em `LICENSE-UPSTREAM`.
+- 60/40 chars de título e 20–55s de Shorts são cortes de exibição/heurísticas editoriais, não limites oficiais; não reconferidos em fonte oficial em 2026-12-10 (ver `docs-development/dossies/redes-sociais.md`).
